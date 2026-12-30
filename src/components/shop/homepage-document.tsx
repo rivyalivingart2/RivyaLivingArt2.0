@@ -59,6 +59,6 @@ export function HomepageDocument({document:d,revision,copy:labels=sharedCopyValu
  {reference?<ReferenceHomepage document={{...d,homeSnapshot:snapshot}} reference={reference} composition={presentation?.layout.composition||referenceComposition()} locale={locale} hero={hero} manifesto={presentation?.layout.manifesto||'statement'} ownerCreationImages={ownerCreationImages} streamlined={streamlined} renderExisting={type=>visibleSections.filter(b=>b.type===type).map(renderBlock)}/>:<>
  {hero}{!streamlined&&manifesto}
  <nav className={h.contents} aria-label={journeyText(locale,"On this page")}><details><summary>{labels['footerExplore']} <span>{visibleSections.length}</span></summary><ol>{visibleSections.map(b=><li key={b.id}><a href={'#'+b.id}>{d.sections.find(s=>s.id===b.id)?.heading}</a></li>)}</ol></details></nav>
- {visibleSections.map(renderBlock)}<OwnerCreationsPreview images={ownerCreationImages}/></>}
+ {visibleSections.map(renderBlock)}<OwnerCreationsPreview images={ownerCreationImages} lightbox={streamlined}/></>}
  </div></HomepageMotion>;
 }

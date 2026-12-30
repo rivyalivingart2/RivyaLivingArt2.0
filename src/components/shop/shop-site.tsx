@@ -78,7 +78,7 @@ export async function ShopSite({route}:{route:string}){
   // The preserved isolated database has no published presentation. Match the
   // owner's live film locally without publishing or changing its saved data.
   const film=presentation?.layout.film||(!presentation&&localCreationAccess())?materialFilm:undefined;
-  content=home?<><WebsiteStructuredData/><HomepageDocument document={home} revision={home.publishedRevision!} copy={copy.values} locale={locale} presentation={presentation} reference={reference} ownerCreationImages={creationSelection.featured} film={film} streamlined/></>:<><Home products={products} articles={(await publishedContent(locale,undefined,'/')).filter(a=>a.kind==='article')}/><OwnerCreationsPreview images={creationSelection.featured}/></>;
+  content=home?<><WebsiteStructuredData/><HomepageDocument document={home} revision={home.publishedRevision!} copy={copy.values} locale={locale} presentation={presentation} reference={reference} ownerCreationImages={creationSelection.featured} film={film} streamlined/></>:<><Home products={products} articles={(await publishedContent(locale,undefined,'/')).filter(a=>a.kind==='article')}/><OwnerCreationsPreview images={creationSelection.featured} lightbox/></>;
  }
  else if(isDiscoveryRoute(route)&&documents.some(d=>d.route===route)){
   const design=isDesignPageRoute(route)?presentation?.layout.pages?.[route]:undefined;

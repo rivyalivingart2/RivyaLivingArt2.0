@@ -87,7 +87,7 @@ export function ReferenceHomepage({document:d,reference:raw,composition,locale,h
   closing:renderExisting('invitation'),
  };
  if(ownerCreationImages.length){
-  nodes.work=<><OwnerCreationsPreview images={ownerCreationImages}/>{reference.portfolio?.length?nodes.work:null}</>;
+  nodes.work=<><OwnerCreationsPreview images={ownerCreationImages} lightbox={streamlined}/>{reference.portfolio?.length?nodes.work:null}</>;
   const work=states.find(s=>s.key==='work');if(work&&work.enabled){work.visible=true;work.heading='Creations';}
  }
  const visible=states.filter(s=>s.visible&&(!streamlined||!redundantPublicSlots.has(s.key)));
