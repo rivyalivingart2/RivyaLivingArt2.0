@@ -64,6 +64,36 @@
 .section[data-owner-creations="featured"] .grid{
  gap:clamp(16px,2.4vw,28px) clamp(12px,1.8vw,24px);
 }
+.section[data-owner-creations="featured"] .card>a{
+ display:block;
+ overflow:hidden;
+ background:#08283a;
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .section[data-owner-creations="featured"] .card .image{
+  transition:transform 420ms cubic-bezier(.22,1,.36,1);
+ }
+ .section[data-owner-creations="featured"] .card>a:hover .image{
+  transform:scale(1.045);
+ }
+}
+@media(hover:none) and (pointer:coarse){
+ .section[data-owner-creations="featured"] .card>a:active .image{
+  opacity:.88;
+ }
+}
+@media(hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+ .section[data-owner-creations="featured"] .card .image{
+  transition:transform 140ms ease-out,opacity 140ms ease-out;
+ }
+ .section[data-owner-creations="featured"] .card>a:active .image{
+  transform:scale(.985);
+ }
+}
+:global([data-visual-effects="paused"]) .section[data-owner-creations="featured"] .card .image{
+ transform:none;
+ transition:none;
+}
 @media(max-width:560px){
  .section[data-owner-creations="featured"] .grid{
   grid-template-columns:repeat(2,minmax(0,1fr));
