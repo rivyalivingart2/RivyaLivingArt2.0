@@ -78,7 +78,7 @@
  }
 }
 @media(hover:none) and (pointer:coarse){
- .section[data-owner-creations="featured"] .card>a:active .image{
+ .section[data-owner-creations="featured"] .card>a:is(:active,[data-touch-pressed]) .image{
   opacity:.88;
  }
 }
@@ -86,7 +86,7 @@
  .section[data-owner-creations="featured"] .card .image{
   transition:transform 140ms ease-out,opacity 140ms ease-out;
  }
- .section[data-owner-creations="featured"] .card>a:active .image{
+ .section[data-owner-creations="featured"] .card>a:is(:active,[data-touch-pressed]) .image{
   transform:scale(.985);
  }
 }
