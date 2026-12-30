@@ -62,7 +62,7 @@ test('M5: landing product order, article and stable original FAQ dependencies ar
 test('M5: wrong-kind, withdrawn and unapproved editorial dependencies cannot render as quote evidence',()=>{
  const input=source(),concept=document(),genuine=document('testimonial','genuine');genuine.id='editorial:cc71559f-96c0-4fbe-a08f-8f2307bc7002';input.content.push(row(concept),row(genuine));
  const d=landing([{...block('portfolioGrid'),ids:[concept.id]},{...block('testimonialGrid'),ids:[concept.id,genuine.id]}]);
- const result=compilePageSnapshot(d,input);assert.equal(result.landing.entries.portfoliogrid.length,1);assert.equal(result.landing.entries.testimonialgrid.length,0);assert.ok(result.issues.length>=2);
+ const result=compilePageSnapshot(d,input);assert.equal(result.landing.entries.portfoliogrid.length,0,'Concept studies stay out of public pages');assert.equal(result.landing.entries.testimonialgrid.length,0);assert.ok(result.issues.length>=2);
  assert.equal(JSON.stringify(result.landing).includes('evidence'),false);
 });
 test('M5: new gallery usages support wide ratios without touching originals or allowing private paths',()=>{

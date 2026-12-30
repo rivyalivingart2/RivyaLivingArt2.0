@@ -1,5 +1,7 @@
 .intro { padding:clamp(48px,7vw,110px) 5vw; border-bottom:1px solid var(--hairline); }
 .intro h1 { font-size:clamp(3rem,6.8vw,6rem); max-width:15ch; text-wrap:balance; margin:16px 0 28px; }
+.introCompact.introCompact { padding-block:clamp(32px,4vw,56px); }
+.introCompact.introCompact h1 { font-size:clamp(2.5rem,4.6vw,4.25rem); max-width:22ch; margin:12px 0 16px; }
 .intro p { max-width:64ch; line-height:1.8; }
 .landing { overflow-wrap:anywhere; }
 .block { padding:clamp(56px,7vw,112px) 5vw; border-bottom:1px solid var(--hairline); scroll-margin-top:100px; }

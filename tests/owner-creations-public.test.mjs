@@ -55,12 +55,16 @@ test('public creations load in production without database env, private evidence
     ['--conditions=react-server', '--import', loader, '--input-type=module', '--eval', code],
     {cwd: resolve(root, 'node_modules/tsx'), env: {NODE_ENV: 'production', VERCEL: '1'}, timeout: 10_000, maxBuffer: 512 * 1024});
   const result = JSON.parse(stdout);
-  assert.equal(result.data.images.length, 169);
-  assert.deepEqual(result.data.featured.map(image => image.index), manifest.featured);
+  const held = JSON.parse(await readFile(resolve(root, 'src/lib/held-creations.json'), 'utf8')).held;
+  const shown = 169 - Object.keys(held).length;
+  assert.equal(result.data.images.length, shown);
+  assert.ok(result.data.images.every(image => !Object.hasOwn(held, image.index)), 'Images under owner review must stay off the public site');
+  assert.equal(result.data.featured.length, 12);
+  assert.ok(result.data.featured.every(image => !Object.hasOwn(held, image.index)));
   assert.equal(result.privateBytes, null);
   const expected = new Set(manifest.images.flatMap(image => image.variants.map(variant => variant.url)));
   const urls = result.data.images.flatMap(image => [image.small, image.image, image.large]);
-  assert.equal(new Set(urls).size, 507);
+  assert.equal(new Set(urls).size, shown * 3);
   for (const url of urls) { assert.ok(expected.has(url)); assert.ok(!url.startsWith('/api/')); }
 });
 

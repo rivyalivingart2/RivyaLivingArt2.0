@@ -1,6 +1,6 @@
-import type {NavigationSettings} from './site-settings-model';
+import type {NavigationSettings,NavItem} from './site-settings-model';
 export type PublicDestination={route:string;anchors:string[]};
-const structural=new Set(['/','/collectible-design','/memory-art','/personal-art','/search','/commission','/commission/customize','/journal','/portfolio','/saved-pieces','/preserve','/personalize']);
+const structural=new Set(['/','/creations','/collectible-design','/memory-art','/personal-art','/search','/commission','/commission/customize','/journal','/portfolio','/saved-pieces','/preserve','/personalize']);
 const aliases:Record<string,string>={'/materials':'/materials-care','/care':'/materials-care'};
 /** Visibility is derived from current publication, without rewriting the owner's navigation settings. */
 export function destinationAvailable(href:string,documents:PublicDestination[],productRoutes:string[]){
@@ -12,6 +12,13 @@ export function destinationAvailable(href:string,documents:PublicDestination[],p
  if(structural.has(canonical))return true;
  return !!document||productRoutes.includes(canonical)||productRoutes.some(route=>canonical===route+'/customize');
 }
-export function availableNavigation(navigation:NavigationSettings,documents:PublicDestination[],productRoutes:string[]):NavigationSettings{
+const creationsItem=(id:string):NavItem=>({id,label:{en:'Creations'},href:'/creations',visible:true,newTab:false});
+/** Creations lead the menus unless the owner has already placed them in Studio. */
+function leadWithCreations(navigation:NavigationSettings):NavigationSettings{
+ const lead=(items:NavItem[],id:string)=>items.some(item=>item.href.split(/[?#]/)[0]==='/creations')?items:[creationsItem(id),...items];
+ return {...navigation,header:lead(navigation.header,'header-creations'),footerExplore:lead(navigation.footerExplore,'footer-creations')};
+}
+export function availableNavigation(settings:NavigationSettings,documents:PublicDestination[],productRoutes:string[]):NavigationSettings{
+ const navigation=leadWithCreations(settings);
  return Object.fromEntries(Object.entries(navigation).map(([key,items])=>[key,items.filter(item=>item.visible&&destinationAvailable(item.href,documents,productRoutes))])) as NavigationSettings;
 }

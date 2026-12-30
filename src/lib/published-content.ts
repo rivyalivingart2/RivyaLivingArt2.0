@@ -14,7 +14,7 @@ import {sharedCopyId} from './shared-copy-model';
 import {homepageDependencies} from './homepage-persistence';
 import {compileHomepageSnapshot} from './homepage-dependencies';
 import {compilePageSnapshot} from './page-dependencies';
-import {editorialPublicationIssues,publicEditorial} from './editorial-record-model';
+import {editorialPublicationIssues,isSampleRecord,publicEditorial} from './editorial-record-model';
 export type PublishedContentDocument=ContentDocument&{contentLanguage?:Locale;imagePosition?:string;publishedRevision?:number;availableEditorialLanguages?:string[];editorialOrders?:Record<string,string[]>};
 /** Reads only durable published revisions. Source candidates never become a public fallback.
  * snapshotRoute retains the complete article/route list while compiling dependencies only for the rendered page.
@@ -31,7 +31,7 @@ export const publishedContent=cache(async(locale:Locale='en',route?:string,snaps
   const d=original?localizeEditorialContent(original,locale):original;
   if(!d||d.id===sharedCopyId||d.id!==row.content_key||d.route!==row.route||d.kind!==row.kind||!Number.isSafeInteger(version)||version<1||!validContent(original,baselineContent.find(b=>b.id===d.id))||routes.has(d.route))continue;
   const coverPath=d.headerImage?.path||d.image;const image=coverPath?images.get(coverPath):undefined;
-  if(editorialPublicationIssues(original).length)continue;
+  if(isSampleRecord(original)||editorialPublicationIssues(original).length)continue;
   // Only public fields leave the persistence layer. Drafts and extra stored keys never do.
   const publicDocument:PublishedContentDocument={id:d.id,kind:d.kind,route:d.route,title:d.title,eyebrow:d.eyebrow,description:d.description,contentLanguage:d.contentLanguage,publishedRevision:version,availableEditorialLanguages:publicDiscovery(original).languages,
    ...(d.discovery?{discovery:d.discovery}:{}),

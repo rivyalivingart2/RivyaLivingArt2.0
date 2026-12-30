@@ -157,3 +157,11 @@ dialog.lightbox[aria-labelledby]{
  .lightboxContent{grid-template-areas:'image image image' 'previous caption next'}
  .lightboxImage img{height:min(61dvh,(100vw - 50px) * 1.25)}
 }
+
+/* Creation-type shortcuts: wrap on wide screens, swipe sideways on phones. */
+.types{display:flex;flex-wrap:wrap;gap:8px;max-width:1320px;margin:0 auto clamp(18px,2.2vw,28px)}
+.section .types a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--control-border);border-radius:999px;color:var(--ivory);font-size:14px;text-decoration:none;white-space:nowrap}
+.types a span{color:var(--muted);font-size:12px}
+.lightboxAsk{grid-column:1/-1;display:flex;justify-content:center}
+@media(hover:hover) and (pointer:fine){.section .types a:hover{border-color:var(--bronze)}}
+@media(max-width:560px){.types{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;margin-inline:-6vw;padding:4px 6vw 8px}}

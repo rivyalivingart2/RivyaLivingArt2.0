@@ -4,6 +4,8 @@ import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {localCreationAccess,ownerImageSizes,type OwnerCreation} from './owner-creation-model';
 import publicSelection from './selected-creations-public.json';
+import heldCreations from './held-creations.json';
+import {homeCreations} from './creation-highlights';
 type SelectedImage={index:number;category:string;classification:string;variants:{width:number;path:string;sha256:string}[]};
 type Selection={schemaVersion:number;selectedCollection:string;scope:string;ownerSelected:boolean;cutoutExperimentSelected:boolean;productionPublicationApproved:boolean;featured:number[];images:SelectedImage[]};
 const evidence=()=>resolve(process.cwd(),'test-results/exact-legacy-2026-10-21');
@@ -17,8 +19,8 @@ async function selection():Promise<Selection|null>{
  return data;
 }
 export async function ownerCreations():Promise<{images:OwnerCreation[];featured:OwnerCreation[]}>{
- const images=publicSelection.images.map(r=>({index:r.index,category:r.category,image:r.variants.find(v=>v.width===960)!.url,large:r.variants.find(v=>v.width===1600)!.url,small:r.variants.find(v=>v.width===640)!.url}));
- return {images,featured:publicSelection.featured.flatMap(index=>images.filter(r=>r.index===index))};
+ const images=publicSelection.images.filter(r=>!Object.hasOwn(heldCreations.held,String(r.index))).map(r=>({index:r.index,category:r.category,image:r.variants.find(v=>v.width===960)!.url,large:r.variants.find(v=>v.width===1600)!.url,small:r.variants.find(v=>v.width===640)!.url}));
+ return {images,featured:homeCreations.flatMap(index=>images.filter(r=>r.index===index))};
 }
 export async function ownerCreationBytes(id:string,size:string){
  if(!/^\d{3}$/.test(id)||!ownerImageSizes.some(n=>String(n)===size))return null;

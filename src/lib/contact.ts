@@ -1,3 +1,8 @@
+/** Public profiles supplied by the owner on 30 December 2026. */
+export const socialProfiles = {
+  instagram: "https://www.instagram.com/resinriva/",
+  google: "https://share.google/YbVkmE2cQs9Ejw1ny",
+} as const;
 /** Business contact details supplied in Revision 8 master brief, section 1. */
 export const businessContact = {
   phone: "+91 8320404132",

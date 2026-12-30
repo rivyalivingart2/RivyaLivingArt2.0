@@ -42,7 +42,7 @@ test('layout validation and secondary actions keep the normal publication depend
 test('navigation hides unpublished destinations and anchors without mutating saved configuration',()=>{
  const before=JSON.stringify(defaultNavigation),documents=[{route:'/our-story',anchors:['approach']},{route:'/imprint',anchors:[]}];
  const filtered=availableNavigation(defaultNavigation,documents,[]);
- assert.equal(JSON.stringify(defaultNavigation),before);assert.deepEqual(filtered.header.map(i=>i.href),['/our-story','/journal']);
+ assert.equal(JSON.stringify(defaultNavigation),before);assert.deepEqual(filtered.header.map(i=>i.href),['/creations','/our-story','/journal']);
  assert.deepEqual(filtered.footerLegal.map(i=>i.href),['/imprint']);assert.equal(filtered.collections.length,3);
  assert.equal(destinationAvailable('/our-story#approach',documents,[]),true);assert.equal(destinationAvailable('/our-story#missing',documents,[]),false);
  assert.equal(destinationAvailable('/pieces/published/customize',documents,['/pieces/published']),true);assert.equal(destinationAvailable('/pieces/withdrawn',documents,[]),false);

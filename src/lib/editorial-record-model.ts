@@ -8,6 +8,8 @@ export type EditorialKind=typeof editorialKinds[number];
 export type EditorialRecord={schemaVersion:1;kind:EditorialKind;classification:'genuine'|'concept'|'fictional'|'guidance';attribution?:string;gallery?:EditorialUsage[];rating?:number;avatar?:EditorialUsage;installation?:EditorialUsage;privateNotes?:string;details?:{label:string;value:string}[];evidence?:{source:string;permission:string;reviewer:string;approvedOn:string};policyHref?:string};
 export type PublicEditorialRecord=Omit<EditorialRecord,'evidence'|'privateNotes'>;
 export const isEditorialId=(id:unknown):id is string=>typeof id==='string'&&/^editorial:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id);
+/** Concept studies and fictional samples stay editable in Studio but never reach public pages. */
+export const isSampleRecord=(d:Pick<ContentDocument,'editorial'>)=>d.editorial?.classification==='concept'||d.editorial?.classification==='fictional';
 const text=(v:unknown,max:number)=>typeof v==='string'&&v.length<=max&&!/[<>\u0000-\u0008]/.test(v);
 export function validEditorialRecord(value:unknown,route:string):value is EditorialRecord {
  try{

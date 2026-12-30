@@ -4,6 +4,13 @@ import {journeyEditorial} from './journey-text-editorial';
 export const journeyCopy:Record<string,readonly [string,string]>={
  ...journeyExtra,
  ...journeyEditorial,
+ 'Creations':['हमारी कृतियाँ','અમારી કૃતિઓ'],
+ 'From the workshop':['हमारी कार्यशाला से','અમારી વર્કશોપમાંથી'],
+ 'See it being made.':['इसे बनते हुए देखें।','તેને બનતા જુઓ.'],
+ 'Real pieces and real hands, straight from our Instagram.':['असली कृतियाँ और असली हाथ, सीधे हमारे Instagram से।','સાચી કૃતિઓ અને સાચા હાથ, સીધા અમારા Instagram પરથી.'],
+ 'Follow @resinriva':['@resinriva को फ़ॉलो करें','@resinriva ને ફોલો કરો'],
+ 'Made for someone.':['किसी अपने के लिए।','કોઈ પોતાના માટે.'],
+ 'Pieces like these can be made with your photo, flowers, names and dates.':['ऐसी कृतियाँ आपकी फ़ोटो, फूलों, नामों और तारीखों के साथ बनाई जा सकती हैं।','આવી કૃતિઓ તમારા ફોટા, ફૂલો, નામો અને તારીખો સાથે બનાવી શકાય છે.'],
  'Language':['भाषा','ભાષા'],
  'Language could not be changed. Please retry.':['भाषा नहीं बदली जा सकी। फिर से प्रयास करें।','ભાષા બદલી શકાઈ નથી. ફરી પ્રયાસ કરો.'],
  'Language guidance':['भाषा संबंधी जानकारी','ભાષા વિશે માહિતી'],

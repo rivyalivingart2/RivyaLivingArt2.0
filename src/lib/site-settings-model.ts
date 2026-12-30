@@ -59,7 +59,7 @@ export const defaultSiteSettings:SiteSettings={
 };
 
 const knownStaticRoutes=new Set([
- '/','/collectible-design','/memory-art','/personal-art','/commission','/commission/customize','/journal','/search','/portfolio',
+ '/','/creations','/collectible-design','/memory-art','/personal-art','/commission','/commission/customize','/journal','/search','/portfolio',
  '/our-story','/process','/contact','/faq','/privacy','/terms','/accessibility','/shipping-delivery','/returns-cancellations',
  '/imprint','/architects','/materials-care','/materials','/care','/preserve','/personalize'
 ]);

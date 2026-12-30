@@ -3,10 +3,12 @@
 import Link from 'next/link';
 import {useEffect,useRef,useState} from 'react';
 import type {OwnerCreation} from '@/lib/owner-creation-model';
+import {creationHref,creationTypeHref} from '@/lib/creation-highlights';
+import {CreationWhatsApp} from './legacy-product-actions';
 import {useVisualEffectsPaused} from '../design-foundation/cinematic-preference';
 import {Dialog} from './dialog';
 import s from './owner-creations.module.css';
-export function OwnerCreationsPreview({images,lightbox=false}:{images:OwnerCreation[];lightbox?:boolean}){
+export function OwnerCreationsPreview({images,lightbox=false,total,types=[],title,intro}:{images:OwnerCreation[];lightbox?:boolean;total?:number;types?:{name:string;count:number}[];title?:string;intro?:string}){
  const section=useRef<HTMLElement>(null);
  const revealed=useRef(new WeakSet<Element>());
  const paused=useVisualEffectsPaused();
@@ -58,7 +60,7 @@ export function OwnerCreationsPreview({images,lightbox=false}:{images:OwnerCreat
  const current=activeIndex===null?undefined:images[activeIndex];
  const move=(direction:number)=>setActiveIndex(index=>index===null?null:(index+direction+images.length)%images.length);
  const close=()=>{touchStart.current=null;setActiveIndex(null);};
- return <section ref={section} className={s.section} data-owner-creations="featured" aria-labelledby="owner-creations-heading"><header className={s.heading} data-creations-reveal><div><p className={s.eyebrow}>Rivya / Creations</p><h2 id="owner-creations-heading">Personal stories.<br/>Artful forms.</h2><p>Explore keepsakes, clocks, floral art and thoughtful gifts in Rivya’s ocean and champagne colours.</p></div><Link href="/creations">Explore all 169 images →</Link></header><div className={s.grid}>{images.map((image,index)=><figure className={s.card} key={image.index} data-creations-reveal><Link href={'/creations?image='+String(image.index).padStart(3,'0')} aria-label={(lightbox?'Enlarge ':'View ')+image.category+' image '+image.index}
+ return <section ref={section} className={s.section} data-owner-creations="featured" aria-labelledby="owner-creations-heading"><header className={s.heading} data-creations-reveal><div><p className={s.eyebrow}>Rivya / Creations</p><h2 id="owner-creations-heading">{title||<>Personal stories.<br/>Artful forms.</>}</h2><p>{intro||'Photo keepsakes, preserved flowers, clocks, nameplates and gifts, each made around a name, a date or a memory.'}</p></div><Link href="/creations">{total?`Explore all ${total} creations`:'Explore all creations'} →</Link></header>{types.length>0&&<nav className={s.types} aria-label="Creation types">{types.map(type=><Link key={type.name} href={creationTypeHref(type.name)}>{type.name} <span>{type.count}</span></Link>)}</nav>}<div className={s.grid}>{images.map((image,index)=><figure className={s.card} key={image.index} data-creations-reveal><Link href={creationHref(image.index)} aria-label={(lightbox?'Enlarge ':'View ')+image.category+' image '+image.index}
  aria-haspopup={lightbox?'dialog':undefined}
  onClick={event=>{
   if(!lightbox||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
@@ -96,6 +98,7 @@ export function OwnerCreationsPreview({images,lightbox=false}:{images:OwnerCreat
   </div>
   <button type="button" className={s.lightboxNext} aria-label="Next image" onClick={()=>move(1)}>→</button>
   <p className={s.lightboxCaption} role="status">{activeIndex+1} / {images.length} <span>· {current.category}</span></p>
+  <div className={s.lightboxAsk}><CreationWhatsApp category={current.category} index={current.index}/></div>
  </div>}</Dialog>}
  </section>;
 }

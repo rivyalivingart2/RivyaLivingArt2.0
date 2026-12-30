@@ -23,6 +23,12 @@ export function PieceWhatsApp({name,slug}:{name:string;slug:string}){
  if(!/^\d{7,15}$/.test(phone))return null;
  return <a className={s.contact} href={'https://wa.me/'+phone+'?text='+encodeURIComponent('Hello RivyaLivingArt, I would like to discuss '+name+'. https://www.rivyalivingart.com/pieces/'+encodeURIComponent(slug))} target="_blank" rel="noopener noreferrer">{t('Ask on WhatsApp')} ↗</a>;
 }
+/** Names the creation the customer is looking at, so the first message is already specific. */
+export function CreationWhatsApp({category,index}:{category:string;index:number}){
+ const phone=useContext(Contact),t=useJourneyText(),number=String(index).padStart(3,'0');
+ if(!/^\d{7,15}$/.test(phone))return null;
+ return <a className={s.contact} href={'https://wa.me/'+phone+'?text='+encodeURIComponent('Hello RivyaLivingArt, I would like something like creation '+number+' ('+category+'). https://www.rivyalivingart.com/creations?image='+number)} target="_blank" rel="noopener noreferrer">{t('Ask on WhatsApp')} ↗</a>;
+}
 export function LegacyProductActions({product:p}:{product:CardProduct}){
  const [open,setOpen]=useState(false),t=useJourneyText();
  return <div className={s.actions} data-legacy-card-actions><button type="button" onClick={()=>setOpen(true)} aria-label={t('Quick view')+': '+p.name}>{t('Quick view')}</button><PieceWhatsApp name={p.name} slug={p.slug}/>

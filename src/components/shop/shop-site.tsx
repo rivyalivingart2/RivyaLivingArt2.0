@@ -34,6 +34,8 @@ import {HomepageDocument} from './homepage-document';
 import {localCreationAccess} from '@/lib/owner-creation-model';
 import {ownerCreations} from '@/lib/owner-creations';
 import {OwnerCreationsPreview} from './owner-creations-preview';
+import {InstagramReels} from './instagram-reels';
+import {creationTypes,creationsForCollection} from '@/lib/creation-highlights';
 import {publishedPresentation} from '@/lib/presentation-store';
 import {compileHomeReference} from '@/lib/home-reference-dependencies';
 import {isDesignPageRoute} from '@/lib/page-design-model';
@@ -78,11 +80,14 @@ export async function ShopSite({route}:{route:string}){
   // The preserved isolated database has no published presentation. Match the
   // owner's live film locally without publishing or changing its saved data.
   const film=presentation?.layout.film||(!presentation&&localCreationAccess())?materialFilm:undefined;
-  content=home?<><WebsiteStructuredData/><HomepageDocument document={home} revision={home.publishedRevision!} copy={copy.values} locale={locale} presentation={presentation} reference={reference} ownerCreationImages={creationSelection.featured} film={film} streamlined/></>:<><Home products={products} articles={(await publishedContent(locale,undefined,'/')).filter(a=>a.kind==='article')}/><OwnerCreationsPreview images={creationSelection.featured} lightbox/></>;
+  const creations=<><OwnerCreationsPreview images={creationSelection.featured} total={creationSelection.images.length} types={creationTypes(creationSelection.images)} lightbox/><InstagramReels limit={3}/></>;
+  content=home?<><WebsiteStructuredData/><HomepageDocument document={home} revision={home.publishedRevision!} copy={copy.values} locale={locale} presentation={presentation} reference={reference} ownerCreationImages={creationSelection.featured} creations={creations} film={film} streamlined/></>:<><Home products={products} articles={(await publishedContent(locale,undefined,'/')).filter(a=>a.kind==='article')}/>{creations}</>;
  }
  else if(isDiscoveryRoute(route)&&documents.some(d=>d.route===route)){
   const design=isDesignPageRoute(route)?presentation?.layout.pages?.[route]:undefined;
-  content=<CollectionDocument document={documents.find(d=>d.route===route)!} design={design} designVersion={design?presentation?.version:undefined}/>;
+  const {images}=await ownerCreations(),picked=creationsForCollection(images,route);
+  const creations=picked.length?<OwnerCreationsPreview images={picked} total={images.length} types={creationTypes(images).filter(type=>picked.some(image=>image.category===type.name))} title={tr('Made for someone.')} intro={tr('Pieces like these can be made with your photo, flowers, names and dates.')} lightbox/>:undefined;
+  content=<CollectionDocument document={documents.find(d=>d.route===route)!} design={design} designVersion={design?presentation?.version:undefined} creations={creations}/>;
  }
  else if(route.startsWith('/pieces/')){
   const slug=route.split('/')[2];const product=products.find(p=>p.slug===slug);if(!product)notFound();

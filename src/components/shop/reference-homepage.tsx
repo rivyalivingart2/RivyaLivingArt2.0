@@ -54,7 +54,7 @@ function CollectionDoors({document:d}:{document:ContentDocument}){
 const redundantPublicSlots = new Set<HomeReferenceKey>(['manifesto', 'bespoke', 'why']);
 
 /** The public composition uses the current published content and media. */
-export function ReferenceHomepage({document:d,reference:raw,composition,locale,hero,manifesto,renderExisting,ownerCreationImages=[],streamlined=false}:{document:ContentDocument;reference:HomeReferenceSnapshot;composition:HomeComposition;locale:Locale;hero:ReactNode;manifesto:'strip'|'statement';renderExisting:(type:HomeSectionType)=>ReactNode;ownerCreationImages?:OwnerCreation[];streamlined?:boolean}){
+export function ReferenceHomepage({document:d,reference:raw,composition,locale,hero,manifesto,renderExisting,ownerCreationImages=[],creations,streamlined=false}:{document:ContentDocument;reference:HomeReferenceSnapshot;composition:HomeComposition;locale:Locale;hero:ReactNode;manifesto:'strip'|'statement';renderExisting:(type:HomeSectionType)=>ReactNode;ownerCreationImages?:OwnerCreation[];creations?:ReactNode;streamlined?:boolean}){
  const localizedReference=localizeHomeReference(raw,locale);
  const reference=streamlined?{
   ...localizedReference,
@@ -87,7 +87,7 @@ export function ReferenceHomepage({document:d,reference:raw,composition,locale,h
   closing:renderExisting('invitation'),
  };
  if(ownerCreationImages.length){
-  nodes.work=<><OwnerCreationsPreview images={ownerCreationImages} lightbox={streamlined}/>{reference.portfolio?.length?nodes.work:null}</>;
+  nodes.work=<>{creations||<OwnerCreationsPreview images={ownerCreationImages} lightbox={streamlined}/>}{reference.portfolio?.length?nodes.work:null}</>;
   const work=states.find(s=>s.key==='work');if(work&&work.enabled){work.visible=true;work.heading='Creations';}
  }
  const visible=states.filter(s=>s.visible&&(!streamlined||!redundantPublicSlots.has(s.key)));

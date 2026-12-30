@@ -14,7 +14,8 @@ import legacy from './legacy-public-pages.module.css';
 import {LegacyNewsletter} from './legacy-newsletter';
 import {PublicContact} from './legacy-product-actions';
 import {LegacyWhatsAppFab} from './legacy-whatsapp-fab';
-import {MapPin,MessageCircle,Phone,Mail} from 'lucide-react';
+import {MapPin,MessageCircle,Phone,Mail,Star,AtSign} from 'lucide-react';
+import {socialProfiles} from '@/lib/contact';
 
 function FooterNavLink({item,locale}:{item:NavItem;locale:Locale}){
  const label=navigationLabel(item,locale),props=item.newTab?{target:'_blank',rel:'noreferrer'}:{};
@@ -36,7 +37,7 @@ export function ShopFrame({children,business=defaultBusiness,navigation=defaultN
     <section><h3>{label('footerExplore')}</h3><ul>{explore.map(item=><li key={item.id}><FooterNavLink item={item} locale={locale}/></li>)}</ul></section>
     <section><h3>{label('footerAtelier')}</h3><ul>{studio.map(item=><li key={item.id}><FooterNavLink item={item} locale={locale}/></li>)}</ul></section>
     {journal.length>0&&<section><h3>Journal</h3><ul>{journal.map(item=><li key={item.id}><FooterNavLink item={item} locale={locale}/></li>)}</ul></section>}
-    <section><h3>{label('footerTalk')}</h3><ul><li><a href={'https://wa.me/'+whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden/>WhatsApp ↗</a></li><li><a href={'tel:'+business.phone}><Phone size={16} aria-hidden/>{business.phone}</a></li><li><a href={'mailto:'+business.email}><Mail size={16} aria-hidden/>{label('emailAtelier')}</a></li>{business.map&&<li><a href={business.map} target="_blank" rel="noopener noreferrer"><MapPin size={16} aria-hidden/>Find the studio ↗</a></li>}{contactAvailable&&<li><Link href="/contact">{label('contact')}</Link></li>}</ul></section>
+    <section><h3>{label('footerTalk')}</h3><ul><li><a href={'https://wa.me/'+whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden/>WhatsApp ↗</a></li><li><a href={'tel:'+business.phone}><Phone size={16} aria-hidden/>{business.phone}</a></li><li><a href={'mailto:'+business.email}><Mail size={16} aria-hidden/>{label('emailAtelier')}</a></li>{business.map&&<li><a href={business.map} target="_blank" rel="noopener noreferrer"><MapPin size={16} aria-hidden/>Find the studio ↗</a></li>}<li><a href={socialProfiles.instagram} target="_blank" rel="noopener noreferrer"><AtSign size={16} aria-hidden/>Instagram ↗</a></li><li><a href={socialProfiles.google} target="_blank" rel="noopener noreferrer"><Star size={16} aria-hidden/>Find us on Google ↗</a></li>{contactAvailable&&<li><Link href="/contact">{label('contact')}</Link></li>}</ul></section>
    </div>
    {newsletterEnabled&&<LegacyNewsletter/>}
    <div className={f.footerBottom}><div className={f.footerUtilities}><a className={f.socialLink} href={'https://wa.me/'+whatsapp} target="_blank" rel="noopener noreferrer" aria-label="RivyaLivingArt on WhatsApp (opens in new tab)"><MessageCircle size={16} aria-hidden/></a><LocaleSwitcher locale={locale} enabled={enabledLocales}/><VisualEffectsControl/></div><span>© {new Date().getFullYear()} RivyaLivingArt</span><div className={f.footerLegal}>{legal.map(item=><FooterNavLink key={item.id} item={item} locale={locale}/>)}</div></div>

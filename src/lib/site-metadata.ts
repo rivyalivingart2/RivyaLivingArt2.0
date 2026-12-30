@@ -17,8 +17,9 @@ const staticPages:Record<string,[string,string]>={
  '/commission':['Begin your piece','Choose a starting design and share a product-specific brief with RivyaLivingArt.'],
  '/journal':['The journal','Original notes on spaces, materials and preparing a thoughtful commission.'],
  '/search':['Find your piece','Search the published RivyaLivingArt collection.'],
+ '/creations':['Resin keepsakes, clocks, nameplates & gifts','Browse resin photo keepsakes, preserved wedding flowers, clocks, nameplates, pooja thalis and gifts. Customised in Surat, India. Ask on WhatsApp.'],
  '/portfolio':['Projects in context','Explore approved RivyaLivingArt project stories when their details and photographs are available.'],
- '/testimonials':['Words & perspectives','Genuine feedback and clearly labelled fictional samples, each with its own context.']
+ '/testimonials':['Words & perspectives','Feedback from RivyaLivingArt customers, published with their permission.']
 };
 export async function routeMetadata(route:string):Promise<Metadata>{
  if(!isPublicWebsiteAvailable(process.env))return {title:'Unavailable',robots:{index:false,follow:false}};

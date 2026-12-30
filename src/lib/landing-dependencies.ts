@@ -2,7 +2,7 @@ import {applyReviewedTranslation,translationStatus} from './translation-review';
 import {publicDiscovery,type DiscoveryMetadata} from './editorial-metadata';
 import {bodyLinks} from './editorial-body';
 import {baselineContent,validContent,type ContentDocument,type ContentSection} from './content-model';
-import {editorialPublicationIssues,publicEditorial,type PublicEditorialRecord} from './editorial-record-model';
+import {editorialPublicationIssues,isSampleRecord,publicEditorial,type PublicEditorialRecord} from './editorial-record-model';
 import {landingLimit,type LandingBlock} from './landing-model';
 import {validPageMedia} from './editorial-media-model';
 import type {DependencySource} from './homepage-dependencies';
@@ -28,7 +28,7 @@ export function publicEntry(d:ContentDocument&{imagePosition?:string;availableEd
 export function compileLanding(d:ContentDocument,source:DependencySource){
  const result:LandingSnapshot={entries:{},productIds:{}},dependencies:HomeDependency[]=[],issues:string[]=[],mediaPaths:string[]=[],hrefs:string[]=[];
  if(!d.landing&&!d.editorial?.gallery?.length&&!d.editorial?.avatar&&!d.editorial?.installation)return {snapshot:result,dependencies,issues,mediaPaths,hrefs};
- const docs=source.content.filter(r=>validContent(r.document,baselineContent.find(b=>b.id===r.key))&&!editorialPublicationIssues(r.document as ContentDocument).length).map(r=>{const doc=r.document as ContentDocument,m=source.media.find(m=>m.key===doc.image)?.document as {focalX?:number;focalY?:number}|undefined;return {...doc,...(m?{imagePosition:(m.focalX??50)+'% '+(m.focalY??50)+'%'}:{})};});
+ const docs=source.content.filter(r=>validContent(r.document,baselineContent.find(b=>b.id===r.key))&&!isSampleRecord(r.document as ContentDocument)&&!editorialPublicationIssues(r.document as ContentDocument).length).map(r=>{const doc=r.document as ContentDocument,m=source.media.find(m=>m.key===doc.image)?.document as {focalX?:number;focalY?:number}|undefined;return {...doc,...(m?{imagePosition:(m.focalX??50)+'% '+(m.focalY??50)+'%'}:{})};});
  const add=(kind:HomeDependency['kind'],key:string)=>{const row=source[kind==='product'?'products':kind==='media'?'media':'content'].find(r=>r.key===key);if(row&&!dependencies.some(r=>r.kind===kind&&r.key===key))dependencies.push({kind,key,version:row.version,fingerprint:row.fingerprint});};
  const image=(usage:EditorialUsage)=>{for(const path of usagePaths(usage)){const row=source.media.find(r=>r.key===path&&validPageMedia(r.document));if(row){add('media',row.key);mediaPaths.push(row.key);}else issues.push('Assigned image is not published: '+path);}};
  for(const usage of [...(d.editorial?.gallery||[]),...(d.editorial?.avatar?[d.editorial.avatar]:[]),...(d.editorial?.installation?[d.editorial.installation]:[])])image(usage);

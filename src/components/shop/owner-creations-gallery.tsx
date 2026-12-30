@@ -1,9 +1,10 @@
 'use client';
 import {useRef,useState} from 'react';
+import {CreationWhatsApp} from './legacy-product-actions';
 import {creationPage,type OwnerCreation} from '@/lib/owner-creation-model';
 import s from './owner-creations.module.css';
-export function OwnerCreationsGallery({images,initialImage=''}:{images:OwnerCreation[];initialImage?:string}){
- const [query,setQuery]=useState(initialImage),[category,setCategory]=useState(''),[page,setPage]=useState(1),[active,setActive]=useState<OwnerCreation|null>(null);
+export function OwnerCreationsGallery({images,initialImage='',initialType=''}:{images:OwnerCreation[];initialImage?:string;initialType?:string}){
+ const [query,setQuery]=useState(initialImage),[category,setCategory]=useState(initialType),[page,setPage]=useState(1),[active,setActive]=useState<OwnerCreation|null>(null);
  const dialog=useRef<HTMLDialogElement>(null),status=useRef<HTMLParagraphElement>(null);
  const view=creationPage(images,category,query,page),categories=[...new Set(images.map(r=>r.category))].sort();
  function open(image:OwnerCreation){setActive(image);dialog.current?.showModal();}
@@ -17,5 +18,5 @@ export function OwnerCreationsGallery({images,initialImage=''}:{images:OwnerCrea
  <nav className={s.controls} aria-label="Creation gallery pages"><button disabled={view.page===1} onClick={()=>turn(view.page-1)}>Previous</button><span>Page {view.page} of {view.pages}</span><button disabled={view.page===view.pages} onClick={()=>turn(view.page+1)}>Next</button></nav>
  <dialog className={s.dialog} ref={dialog} aria-labelledby="creation-detail-title" onClose={()=>setActive(null)}><div className={s.dialogTop}><h2 id="creation-detail-title">{active?.category} · Image {String(active?.index||'').padStart(3,'0')}</h2><button className={s.close} onClick={()=>dialog.current?.close()}>Close image</button></div>{active&&<>
  {/* eslint-disable-next-line @next/next/no-img-element */}
- <img className={s.large} src={active.large} width={1600} height={2000} alt={active.category+' · AI-enhanced presentation'}/><p>AI-enhanced presentation · 1600 × 2000</p><div className={s.controls}><a href={active.large} download={'rivya-creation-'+active.index+'.webp'}>Download image</a></div></>}</dialog></section>;
+ <img className={s.large} src={active.large} width={1600} height={2000} alt={active.category+' · AI-enhanced presentation'}/><p>AI-enhanced presentation · 1600 × 2000</p><div className={s.controls}><CreationWhatsApp category={active.category} index={active.index}/></div></>}</dialog></section>;
 }

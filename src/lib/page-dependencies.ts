@@ -7,7 +7,7 @@ import {compileHomepageSnapshot,type DependencySource} from './homepage-dependen
 import type {HomeSnapshot,EditorialUsage} from './homepage-model';
 import {bodyLinks} from './editorial-body';
 import {compileLanding,landingProductIds,landingActions,publicEntry,type LandingSnapshot,type LandingEntry} from './landing-dependencies';
-import {editorialPublicationIssues} from './editorial-record-model';
+import {editorialPublicationIssues,isSampleRecord} from './editorial-record-model';
 export type PageSnapshot=HomeSnapshot&{files?:PublicFile[];availableRoutes?:string[];image?:{path:string;alt:string;position:string};landing?:LandingSnapshot;discovery?:LandingEntry[];faqEntries?:LandingEntry[]};
 export function sectionHrefs(d:ContentDocument){return [...d.sections.filter(s=>s.enabled!==false).flatMap(s=>[...bodyLinks(s.body),...(s.policyHref?[s.policyHref]:[]),...(s.action?[s.action.href]:[])]),...(d.editorial?.policyHref?[d.editorial.policyHref]:[]),...landingActions(d.landing?.blocks||[])];}
 /** Reuse the same public projection and dependency gate as home. Older revisions stay readable. */
@@ -29,7 +29,7 @@ export function compilePageSnapshot(document:ContentDocument,source:DependencySo
  snapshot.dependencies.push(...landing.dependencies.filter(d=>!snapshot.dependencies.some(e=>e.kind===d.kind&&e.key===d.key)));
  snapshot.mediaPaths=[...new Set([...snapshot.mediaPaths,...landing.mediaPaths])];
  snapshot.issues.push(...landing.issues,...editorialPublicationIssues(document));
- const discovery=document.route==='/search'?source.content.filter(r=>validContent(r.document,baselineContent.find(b=>b.id===r.key))&&!editorialPublicationIssues(r.document as ContentDocument).length).map(r=>r.document as ContentDocument).filter(d=>d.editorial?.kind==='portfolio'||['/collectible-design','/memory-art','/personal-art'].includes(d.route)).map(publicEntry):undefined;
+ const discovery=document.route==='/search'?source.content.filter(r=>validContent(r.document,baselineContent.find(b=>b.id===r.key))&&!editorialPublicationIssues(r.document as ContentDocument).length).map(r=>r.document as ContentDocument).filter(d=>d.editorial?.kind==='portfolio'&&!isSampleRecord(d)||['/collectible-design','/memory-art','/personal-art'].includes(d.route)).map(publicEntry):undefined;
  if(discovery)for(const entry of discovery){const row=source.content.find(r=>r.key===entry.id)!;if(!snapshot.dependencies.some(d=>d.kind==='content'&&d.key===row.key))snapshot.dependencies.push({kind:'content',key:row.key,version:row.version,fingerprint:row.fingerprint});}
  const faqEntries=document.route==='/faq'?source.content.filter(r=>validContent(r.document,baselineContent.find(b=>b.id===r.key))&&(r.document as ContentDocument).editorial?.kind==='faq'&&!editorialPublicationIssues(r.document as ContentDocument).length).map(r=>{snapshot.dependencies.push({kind:'content',key:r.key,version:r.version,fingerprint:r.fingerprint});return publicEntry(r.document as ContentDocument);}):undefined;
  if(isDiscoveryRoute(document.route))snapshot.products.sort((a,b)=>a.id.localeCompare(b.id,'en'));
@@ -38,6 +38,6 @@ export function compilePageSnapshot(document:ContentDocument,source:DependencySo
  snapshot.issues=snapshot.issues.filter(issue=>issue!=='Product  is not available in the published catalogue.');
  for(const href of sectionHrefs(document))if(href.startsWith(document.route+'#')&&!visible.some(s=>s.id===href.split('#')[1])){snapshot.issues.push('Missing section: '+href);snapshot.unavailableActionHrefs?.push(href);}
  const cover=source.media.find(r=>r.key===coverPath)?.document as {path:string;alt:string;focalX:number;focalY:number}|undefined;
- return {...snapshot,...(files.files.length?{files:files.files}:{}),...(document.landing?{landing:landing.snapshot}:{}),...(discovery?{discovery}:{}),...(faqEntries?{faqEntries}:{}),availableRoutes:source.content.filter(r=>validContent(r.document,baselineContent.find(b=>b.id===r.key))).map(r=>(r.document as ContentDocument).route),...(cover&&snapshot.mediaPaths.includes(cover.path)?{image:{path:cover.path,alt:document.imageAlt||cover.alt,position:cover.focalX+'% '+cover.focalY+'%'}}:{})};
+ return {...snapshot,...(files.files.length?{files:files.files}:{}),...(document.landing?{landing:landing.snapshot}:{}),...(discovery?{discovery}:{}),...(faqEntries?{faqEntries}:{}),availableRoutes:source.content.filter(r=>validContent(r.document,baselineContent.find(b=>b.id===r.key))&&!isSampleRecord(r.document as ContentDocument)).map(r=>(r.document as ContentDocument).route),...(cover&&snapshot.mediaPaths.includes(cover.path)?{image:{path:cover.path,alt:document.imageAlt||cover.alt,position:cover.focalX+'% '+cover.focalY+'%'}}:{})};
 }
 export const editorialDocument=(document:ContentDocument)=>{const d={...document};delete d.homeSnapshot;delete d.pageSnapshot;return d;};
