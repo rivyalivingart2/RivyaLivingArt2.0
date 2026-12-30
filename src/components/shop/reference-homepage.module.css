@@ -1,6 +1,7 @@
 /* Saved section order and content stay unchanged. All edges share charcoal. */
 .reference{--chapter-space:clamp(88px,9vw,144px);overflow-wrap:anywhere;background:var(--home-edge,#080a0e)}
 .slot{scroll-margin-top:100px}
+.slot[data-home-slot="pour"]:has(+.slot[data-home-slot="work"])>nav{padding-block:6px}
 .reference .band{position:relative;min-height:100vh;min-height:100svh;padding:var(--chapter-space) var(--gutter);border:0;background:var(--home-canvas,#080a0e);align-content:center}
 .heading{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.75fr);gap:32px 8vw;align-items:end;margin-bottom:clamp(40px,5vw,80px)}
 .reference h2{font:400 clamp(44px,5vw,80px)/1.05 var(--font-display);max-width:18ch;text-wrap:balance;letter-spacing:-.03em}
