@@ -91,5 +91,10 @@ export function ReferenceHomepage({document:d,reference:raw,composition,locale,h
   const work=states.find(s=>s.key==='work');if(work&&work.enabled){work.visible=true;work.heading='Creations';}
  }
  const visible=states.filter(s=>s.visible&&(!streamlined||!redundantPublicSlots.has(s.key)));
+ const creationsIndex=streamlined&&ownerCreationImages.length?visible.findIndex(slot=>slot.key==='work'):-1;
+ if(creationsIndex>1){
+  const [creationsSlot]=visible.splice(creationsIndex,1);
+  visible.splice(1,0,creationsSlot);
+ }
  return <div className={r.reference} data-home-composition="reference">{visible.map(slot=><div id={'home-'+slot.key} data-home-slot={slot.key} key={slot.key} className={r.slot}>{nodes[slot.key]}{slot.key==='pour'&&<HomepageContents label={journeyText(locale,'On this page')} items={visible.map(s=>({id:'home-'+s.key,label:s.heading}))}/>}</div>)}</div>;
 }
