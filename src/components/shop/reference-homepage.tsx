@@ -51,9 +51,17 @@ function CollectionDoors({document:d}:{document:ContentDocument}){
  const card=(category:typeof categories[number])=>{const image=category.image||snapshot.products.find(p=>p.category===category.name);return <Link key={category.name} href={'/search?category='+encodeURIComponent(category.name)} className={r.door} data-collection-door>{category.usage?<EditorialImage usage={{...category.usage,caption:''}}/>:image?<Image src={image.image} alt={image.imageAlt||category.name} fill sizes="(max-width: 780px) 90vw, 34vw" style={{objectFit:'cover',objectPosition:image.imagePosition}}/>:<span className={r.monogram} aria-hidden>{category.name.slice(0,1)}</span>}<span className={r.doorCopy}><span>{category.count} <JourneyText text={category.count===1?'piece':'pieces'}/></span><strong>{category.name}</strong><ArrowUpRight aria-hidden size={20}/></span></Link>;};
  return <section id={block.id} className={r.band} data-band="collections"><header className={r.heading}><div><p className={r.eyebrow}>{block.eyebrow}</p><h2>{copy.heading}</h2></div><SectionBody section={copy} mediaPaths={snapshot.mediaPaths} unavailable={snapshot.unavailableActionHrefs}/></header><div className={r.doors}>{categories.slice(0,6).map(card)}</div>{categories.length>6&&<details className={r.more}><summary><JourneyText text="Explore the collection"/> ({categories.length})</summary><div className={r.categoryList}>{categories.slice(6).map(category=><Link key={category.name} href={'/search?category='+encodeURIComponent(category.name)}>{category.name} <span>{category.count} <JourneyText text={category.count===1?'piece':'pieces'}/></span></Link>)}</div></details>}</section>;
 }
-/** Eighteen distinct source slots; unavailable records stay absent on public pages. */
-export function ReferenceHomepage({document:d,reference:raw,composition,locale,hero,manifesto,renderExisting,ownerCreationImages=[]}:{document:ContentDocument;reference:HomeReferenceSnapshot;composition:HomeComposition;locale:Locale;hero:ReactNode;manifesto:'strip'|'statement';renderExisting:(type:HomeSectionType)=>ReactNode;ownerCreationImages?:OwnerCreation[]}){
- const reference=localizeHomeReference(raw,locale),states=referenceSectionStates(d,reference,composition),home=d.homepage!,snapshot=d.homeSnapshot!;
+const redundantPublicSlots = new Set<HomeReferenceKey>(['manifesto', 'bespoke', 'why']);
+
+/** The public composition uses the current published content and media. */
+export function ReferenceHomepage({document:d,reference:raw,composition,locale,hero,manifesto,renderExisting,ownerCreationImages=[],streamlined=false}:{document:ContentDocument;reference:HomeReferenceSnapshot;composition:HomeComposition;locale:Locale;hero:ReactNode;manifesto:'strip'|'statement';renderExisting:(type:HomeSectionType)=>ReactNode;ownerCreationImages?:OwnerCreation[];streamlined?:boolean}){
+ const localizedReference=localizeHomeReference(raw,locale);
+ const reference=streamlined?{
+  ...localizedReference,
+  portfolio:localizedReference.portfolio?.filter(item=>item.classification==='evidenced-project'),
+  feedback:localizedReference.feedback?.filter(item=>item.classification==='approved-feedback'),
+ }:localizedReference;
+ const states=referenceSectionStates(d,reference,composition),home=d.homepage!,snapshot=d.homeSnapshot!;
  const page=(route:string)=>reference.pages.find(p=>p.document.route===route)?.document;
  const selectedIds=home.sections.find(b=>b.type==='selected'&&b.enabled)?.productIds||[];
  const selected=selectedIds.flatMap(id=>snapshot.products.filter(p=>p.id===id));
@@ -82,6 +90,6 @@ export function ReferenceHomepage({document:d,reference:raw,composition,locale,h
   nodes.work=<><OwnerCreationsPreview images={ownerCreationImages}/>{reference.portfolio?.length?nodes.work:null}</>;
   const work=states.find(s=>s.key==='work');if(work&&work.enabled){work.visible=true;work.heading='Creations';}
  }
- const visible=states.filter(s=>s.visible);
+ const visible=states.filter(s=>s.visible&&(!streamlined||!redundantPublicSlots.has(s.key)));
  return <div className={r.reference} data-home-composition="reference">{visible.map(slot=><div id={'home-'+slot.key} data-home-slot={slot.key} key={slot.key} className={r.slot}>{nodes[slot.key]}{slot.key==='pour'&&<HomepageContents label={journeyText(locale,'On this page')} items={visible.map(s=>({id:'home-'+s.key,label:s.heading}))}/>}</div>)}</div>;
 }
